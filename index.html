@@ -22,38 +22,36 @@ ol{padding-left:22px;line-height:1.7}
 </head>
 <body>
 <h1>ZONA BUMI</h1>
-<p>Halaman persiapan bahan sebelum produksi animasi di Claude Free. Tidak memakai Puter.js dan tidak membutuhkan login atau kredit Puter.</p>
+<p>Siapkan naskah untuk dipakai bersama Skill Zona Bumi di Claude Free. Halaman ini tidak memakai Puter.js.</p>
 
 <div class="card">
-  <h2>1. Masukkan naskah final</h2>
-  <label for="script">Naskah dari Activepieces</label>
+  <h2>1. Naskah final</h2>
+  <label for="script">Tempel naskah dari Activepieces</label>
   <textarea id="script" placeholder="Tempel naskah final dari Activepieces di sini..."></textarea>
   <button id="copyScript">Salin naskah</button>
   <div id="status" role="status"></div>
 </div>
 
 <div class="card">
-  <h2>2. Perintah untuk Claude</h2>
-  <p>Salin perintah ini. Di Claude, jalankan perintah membaca Skill terlebih dahulu, lalu unggah audio VO asli dan tempel naskah final.</p>
-  <textarea id="prompt" readonly>1. Baca skill Zona Bumi yang sudah saya buat sampai selesai dan ikuti seluruh aturan, referensi visual, format, serta alur kerjanya.
-2. Gunakan naskah yang saya berikan dan file audio voice-over yang saya unggah sebagai acuan utama.
-3. Buatkan MP4 sesuai spesifikasi Skill Zona Bumi. Pertahankan isi dan urutan narasi; sesuaikan visual, animasi, subtitle, transisi, dan efek suara dengan audio.
-4. Jika ada aset atau kemampuan yang tidak tersedia, jelaskan keterbatasannya dan jangan mengaku sudah menghasilkan MP4 jika file MP4 belum benar-benar dibuat.</textarea>
+  <h2>2. Perintah Claude</h2>
+  <p>Skill Zona Bumi dipanggil dengan perintah <b>/zona-bumi</b>. Salin perintah singkat di bawah ini.</p>
+  <textarea id="prompt" readonly>/zona-bumi
+
+Buatkan MP4-nya sesuai naskah dan audio VO yang saya unggah. Ikuti seluruh aturan Skill Zona Bumi.</textarea>
   <button id="copyPrompt">Salin perintah Claude</button>
   <button class="secondary" id="copyBundle">Salin perintah + naskah</button>
 </div>
 
 <div class="card">
-  <h2>3. Lanjutkan produksi di Claude Free</h2>
+  <h2>3. Produksi di Claude Free</h2>
   <ol>
     <li>Buka Claude Free.</li>
-    <li>Kirim: <b>Baca skill Zona Bumi yang sudah saya buat</b>.</li>
-    <li>Kirim perintah produksi dari halaman ini.</li>
+    <li>Ketik <b>/zona-bumi</b> untuk memanggil skill.</li>
     <li>Unggah audio VO asli dari Google AI Studio.</li>
     <li>Tempel naskah final dari Activepieces.</li>
-    <li>Minta Claude membuat MP4 sesuai Skill Zona Bumi.</li>
+    <li>Kirim perintah: <b>Buatkan MP4-nya.</b></li>
   </ol>
-  <p class="note">Halaman ini hanya menyiapkan dan menyalin teks. Pembuatan animasi serta MP4 tetap dilakukan di Claude sesuai kemampuan dan batas akun Claude Free.</p>
+  <p class="note">Halaman ini hanya menyiapkan dan menyalin teks. Pembuatan animasi dan MP4 tetap dilakukan di Claude sesuai kemampuan dan batas akun Claude Free.</p>
 </div>
 <script>
 const scriptBox=document.getElementById('script');
