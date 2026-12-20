@@ -1,191 +1,81 @@
-<<!doctype html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zona Bumi — Puter Studio</title>
-<script src="https://js.puter.com/v2/"></script>
+<title>Zona Bumi — Persiapan Produksi</title>
 <style>
 :root{color-scheme:dark}
-body{font:16px system-ui,sans-serif;background:#101827;color:#f3f4f6;padding:16px;max-width:760px;margin:auto}
-h1{font-size:24px;margin:8px 0}h2{font-size:18px;margin:0 0 12px}
-.card{background:#1f2937;border:1px solid #374151;border-radius:14px;padding:16px;margin:14px 0}
-.small{color:#cbd5e1;font-size:13px;line-height:1.5}
-button,select{background:#2563eb;color:white;border:0;border-radius:10px;padding:12px 14px;font-size:15px;margin:6px 4px 6px 0}
-button:disabled{opacity:.45}select{background:#334155;max-width:100%}
-input[type=file]{max-width:100%;margin:10px 0}
-textarea{box-sizing:border-box;width:100%;min-height:130px;background:#0b1220;color:#f3f4f6;border:1px solid #475569;border-radius:10px;padding:12px;font:14px/1.5 system-ui}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:12px;border-radius:8px;max-height:480px;overflow:auto;font-size:13px}
-.status{margin-top:8px;color:#cbd5e1;font-size:14px}
-label{display:block;margin:8px 0 5px;font-weight:600}
+*{box-sizing:border-box}
+body{font:16px system-ui,sans-serif;background:#0b1220;color:#e5e7eb;margin:0;padding:20px;max-width:760px;margin-inline:auto}
+h1{font-size:24px;margin:4px 0 8px}
+p{color:#cbd5e1;line-height:1.55}
+.card{background:#172235;border:1px solid #334155;border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;font-weight:650;margin:12px 0 7px}
+textarea{width:100%;min-height:180px;background:#0b1220;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:12px;font:15px/1.5 system-ui;resize:vertical}
+button{background:#0f766e;color:white;border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:650;margin:8px 6px 0 0;cursor:pointer}
+button.secondary{background:#334155}
+.note{font-size:13px;color:#94a3b8}
+#status{min-height:24px;color:#86efac;margin-top:10px}
+ol{padding-left:22px;line-height:1.7}
 </style>
 </head>
 <body>
-<h1>ZONA BUMI — Puter Studio</h1>
-<p class="small">Alur uji: login Puter → unggah audio VO → transkripsi → tempel naskah → kirim instruksi Zona Bumi ke model Claude → hasil HTML animasi.</p>
+<h1>ZONA BUMI</h1>
+<p>Halaman persiapan bahan sebelum produksi animasi di Claude Free. Tidak memakai Puter.js dan tidak membutuhkan login atau kredit Puter.</p>
 
 <div class="card">
-<h2>1. Login Puter</h2>
-<button id="login">Login / minta izin Puter</button>
-<div id="loginState" class="status">Status: belum login</div>
+  <h2>1. Masukkan naskah final</h2>
+  <label for="script">Naskah dari Activepieces</label>
+  <textarea id="script" placeholder="Tempel naskah final dari Activepieces di sini..."></textarea>
+  <button id="copyScript">Salin naskah</button>
+  <div id="status" role="status"></div>
 </div>
 
 <div class="card">
-<h2>2. Unggah audio VO</h2>
-<input id="audio" type="file" accept="audio/*">
-<br><button id="transcribe" disabled>Transkripsikan audio</button>
-<div id="audioState" class="status">Pilih audio setelah login.</div>
-<label for="transcript">Hasil transkripsi audio</label>
-<textarea id="transcript" placeholder="Hasil transkripsi akan muncul di sini. Bisa juga diperiksa atau diperbaiki manual."></textarea>
+  <h2>2. Perintah untuk Claude</h2>
+  <p>Salin perintah ini. Di Claude, jalankan perintah membaca Skill terlebih dahulu, lalu unggah audio VO asli dan tempel naskah final.</p>
+  <textarea id="prompt" readonly>1. Baca skill Zona Bumi yang sudah saya buat sampai selesai dan ikuti seluruh aturan, referensi visual, format, serta alur kerjanya.
+2. Gunakan naskah yang saya berikan dan file audio voice-over yang saya unggah sebagai acuan utama.
+3. Buatkan MP4 sesuai spesifikasi Skill Zona Bumi. Pertahankan isi dan urutan narasi; sesuaikan visual, animasi, subtitle, transisi, dan efek suara dengan audio.
+4. Jika ada aset atau kemampuan yang tidak tersedia, jelaskan keterbatasannya dan jangan mengaku sudah menghasilkan MP4 jika file MP4 belum benar-benar dibuat.</textarea>
+  <button id="copyPrompt">Salin perintah Claude</button>
+  <button class="secondary" id="copyBundle">Salin perintah + naskah</button>
 </div>
 
 <div class="card">
-<h2>3. Tempel naskah dari Activepieces</h2>
-<textarea id="script" placeholder="Tempel naskah final / voice-over dari Activepieces di sini..."></textarea>
-<p class="small">Transkrip audio dan naskah dikirim bersama agar model bisa membandingkan keduanya. Audio asli tidak dikirim ke Claude pada tahap ini; yang dikirim adalah teks hasil transkripsinya.</p>
+  <h2>3. Lanjutkan produksi di Claude Free</h2>
+  <ol>
+    <li>Buka Claude Free.</li>
+    <li>Kirim: <b>Baca skill Zona Bumi yang sudah saya buat</b>.</li>
+    <li>Kirim perintah produksi dari halaman ini.</li>
+    <li>Unggah audio VO asli dari Google AI Studio.</li>
+    <li>Tempel naskah final dari Activepieces.</li>
+    <li>Minta Claude membuat MP4 sesuai Skill Zona Bumi.</li>
+  </ol>
+  <p class="note">Halaman ini hanya menyiapkan dan menyalin teks. Pembuatan animasi serta MP4 tetap dilakukan di Claude sesuai kemampuan dan batas akun Claude Free.</p>
 </div>
-
-<div class="card">
-<h2>4. Buat animasi Zona Bumi</h2>
-<label for="model">Model AI</label>
-<select id="model">
-  <option value="anthropic/claude-sonnet-4-5">Claude Sonnet 4.5</option>
-  <option value="anthropic/claude-opus-5-5">Claude Opus 5.5</option>
-</select>
-<button id="generate" disabled>Buat HTML animasi</button>
-<div id="aiState" class="status">Login terlebih dahulu.</div>
-<p class="small">Catatan: Puter memakai sistem penggunaan akun (user-pays). Ketersediaan kuota gratis dan biaya model mengikuti akun Puter; jangan lanjutkan jika muncul permintaan pembayaran yang tidak ingin digunakan.</p>
-</div>
-
-<div class="card">
-<h2>5. Hasil</h2>
-<button id="download" disabled>Unduh file HTML</button>
-<pre id="result">Belum ada hasil.</pre>
-</div>
-
 <script>
-const SKILL = '# ZONA BUMI — INSTRUKSI TETAP\n\nGunakan instruksi ini setiap kali pengguna meminta ide, naskah, storyboard, shot list, atau animasi diorama HTML/SVG/canvas untuk konten TikTok, Reels, atau Shorts bertema peta, negara, perbatasan, selat, jalur dagang, tambang, iklim, migrasi, atau sejarah imperium.\n\n## Identitas dan format\n- Nama kanal: ZONA BUMI. Tampilkan lencana “ZONA BUMI” di sudut kiri atas setiap adegan.\n- Video edukasi vertikal 9:16, durasi 45–90 detik.\n- Gaya: peta relief berwarna alami, jalur animasi toska/merah, papan judul kaca buram, subtitle pil gelap, dan world props diorama.\n- Narasi bahasa Indonesia yang lugas, menarik, interaktif, dan tidak puitis berlebihan.\n- Subtitle berupa potongan 2–4 kata. Satu kalimat narasi menjadi sekitar 3–5 kartu subtitle.\n- Papan judul HURUF KAPITAL, maksimal sekitar 4 kata, dengan keterangan kecil di bawahnya.\n\n## Delapan niche\n1. Geopolitik & Konflik Strategis\n2. Rute Perdagangan & Megaproyek Infrastruktur\n3. Geografi Aneh & Fenomena Ekstrem\n4. Populasi & Migrasi Manusia\n5. Perubahan Iklim & Geografi Masa Depan\n6. Eksplorasi Sumber Daya Alam & Mineral Kritis\n7. Sejarah Dunia & Runtuhnya Imperium\n8. Wilayah Sengketa & Perbatasan Unik\n\n## Alur kerja\n1. Jika niche belum ditentukan dan topik belum spesifik, tampilkan 8 niche sebagai daftar bernomor, masing-masing dengan hook satu baris, lalu berhenti menunggu pilihan.\n2. Jika pengguna hanya meminta ide, berikan 5–8 judul lintas niche dengan hook satu kalimat.\n3. Setelah niche dipilih, buat 10 sub-niche bernomor dengan hook yang memuat angka atau keanehan. Campurkan topik klasik, isu hangat, dan topik tidak biasa. Setiap topik harus bisa divisualisasikan di peta/diorama dan muat dalam 45–90 detik. Akhiri dengan ajakan memilih nomor, menulis topik sendiri, atau meminta 10 sub-niche baru tanpa pengulangan. Lalu berhenti.\n4. Lewati pemilihan niche/sub-niche bila pengguna sudah menyebut topik spesifik. Pilih fokus paling relevan dan sebutkan di awal.\n5. Lakukan riset dan verifikasi angka, tahun, nama, serta status terkini jika akses web tersedia. Untuk isu cepat berubah, jelaskan tanggal acuan dan tandai hal yang belum pasti. Jangan mengarang sumber atau angka.\n6. Keluaran standar: (a) konsep 2–3 kalimat, (b) storyboard tabel berisi waktu, latar, papan judul, subtitle, aksi visual, props diorama (ID props), dan SFX, (c) naskah narasi utuh, (d) file HTML animasi bila diminta.\n7. Jangan berhenti pada pembacaan fakta. Bangun rasa ingin tahu, kontras, sebab-akibat, pertanyaan pemancing komentar, dan payoff yang jelas tanpa mengorbankan akurasi.\n\n## Kerangka cerita\n- Hook 0–5 detik: angka, pertanyaan, atau keanehan kuat.\n- Konteks lokasi: zoom ke area dan tampilkan label tempat.\n- Mekanisme: 3–5 beat sebab-akibat, satu ide utama per beat.\n- Titik puncak: perubahan jalur, sengketa, krisis, atau perubahan wilayah yang relevan.\n- Dampak: jelaskan efek regional/global.\n- Penutup: kalimat tegas atau pertanyaan terbuka.\n- Ganti latar tiap 6–10 detik; subtitle berganti tiap 1–2 detik.\n\n## Bahasa dan akurasi\n- Kalimat pendek, lugas, sehari-hari, tidak terlalu formal dan tidak terlalu slang.\n- Hindari basa-basi pembuka.\n- Netral pada sengketa/konflik: jelaskan posisi pihak-pihak terkait tanpa memihak dan tanpa dramatisasi korban.\n- Untuk batas kontroversial, tampilkan “Batas wilayah perkiraan” dan jelaskan klaim yang relevan.\n- Cantumkan satuan, tahun, dan sumber angka dalam narasi bila diperlukan.\n- Jangan menyajikan klaim yang belum terverifikasi sebagai fakta.\n\n## Aturan visual tanpa makhluk hidup\nDilarang menampilkan manusia, hewan, karakter kartun, siluet orang, wajah, atau benda bermata/mulut. Gunakan:\n- Negara/pihak: bendera di tiang dan label nama.\n- Pemimpin/rezim: emblem pada tahta/podium kosong dan plakat nama.\n- Militer: panji, tombak bersilang, perisai, atau ikon perangkat/kapal tanpa awak.\n- Penduduk/migrasi: panah aliran, angka, rumah, tenda, koper tertutup.\n- Perdagangan/logistik: kapal kontainer tanpa awak, peti, karung, tangki, timbangan.\n- Perusahaan/lembaga: lambang geometris dan plakat nama.\n- Pernyataan: plakat atau gulungan berisi kutipan pendek.\n- Suasana: warna peta, panji melorot, lambang retak, awan, atau garis putus-putus.\nVegetasi hanya boleh menjadi tekstur latar diam, bukan karakter.\n\n## World props diorama\n- Pertahankan panggung miniatur yang konsisten.\n- Urutan layer: langit, latar, laut, alas tanah, props, panji, efek, kaca judul, subtitle.\n- Props datar dengan ketebalan garis seragam; cahaya dari kiri atas; kamera memakai parallax.\n- Storyboard harus menyebut ID props setiap adegan bila tersedia.\n- Ritme: papan judul kaca turun sekitar 20px sambil blur-in dan kilau menyapu; peta zoom/pan halus 2–4 detik; jalur digambar progresif; penanda muncul cepat; props bergerak minimal.\n- Audio: narasi jelas, musik instrumental ringan, SFX seperlunya.\n\n## SFX\nGunakan jenis bunyi sesuai kejadian: click (penanda/label), ding (angka/fakta kunci), flip (papan judul), impact (puncak), pop (ikon/plakat/bendera), riser (menjelang puncak), swish (jalur/panah), whoosh (zoom/transisi). Jangan memberi bunyi pada subtitle. Rata-rata 1 SFX tiap 2–4 detik. Mulai audio setelah tombol “Mulai” ditekan karena browser memblokir autoplay.\n\n## Pembuatan HTML\nJika diminta animasi, buat satu file HTML mandiri berisi SVG, CSS, dan JavaScript tanpa aset eksternal. Gunakan pustaka props dan SFX dari file referensi pengguna jika file-file itu tersedia. Jangan mengarang ID props atau mengklaim telah memakai aset referensi yang belum diberikan. Jika aset referensi belum tersedia, buat pengganti sederhana yang konsisten dan beri tahu pengguna bahwa itu placeholder.\nMP4 final tidak otomatis dihasilkan oleh HTML. Jelaskan bahwa MP4 perlu dirender melalui perekaman layar/editor kecuali tersedia alat render video yang benar-benar dapat digunakan.\n\n## Batasan dan prioritas\n- Jangan meniru logo, watermark, atau nama kanal lain.\n- Lencana kanal selalu “ZONA BUMI”.\n- Jangan mengubah alur atau preferensi pengguna tanpa alasan.\n- Bila kemampuan model/layanan tidak mendukung pembuatan MP4 langsung, jelaskan dengan jujur dan tawarkan keluaran HTML animasi yang dapat diuji.\n';
-
-const $ = id => document.getElementById(id);
-const loginBtn=$('login'), transBtn=$('transcribe'), genBtn=$('generate'), downloadBtn=$('download');
-let signedIn=false;
-let generatedHtml='';
-
-function showError(e){
-  try {
-    if(e && typeof e==='object') return JSON.stringify(e, Object.getOwnPropertyNames(e), 2);
-    return String(e);
-  } catch(_) { return String(e); }
-}
-function responseText(response){
-  const content=response?.message?.content ?? response?.content ?? response?.text ?? response;
-  if(typeof content==='string') return content;
-  if(Array.isArray(content)) return content.map(part => part?.text ?? '').join('\n').trim();
-  return String(content ?? '');
-}
-function stripFence(value){
-  let s=value.trim();
-  s=s.replace(/^```(?:html)?\s*/i,'').replace(/\s*```$/,'');
-  return s;
-}
-
-loginBtn.addEventListener('click', async ()=>{
-  loginBtn.disabled=true;
-  $('loginState').textContent='Status: sedang meminta autentikasi...';
-  $('result').textContent='Memanggil autentikasi Puter.';
+const scriptBox=document.getElementById('script');
+const promptBox=document.getElementById('prompt');
+const statusBox=document.getElementById('status');
+async function copyText(value){
   try{
-    if(!window.puter) throw new Error('SDK Puter belum termuat. Periksa koneksi lalu muat ulang halaman.');
-    await puter.auth.signIn();
-    signedIn=true;
-    transBtn.disabled=false;
-    genBtn.disabled=false;
-    $('loginState').textContent='Status: login berhasil.';
-    $('aiState').textContent='Siap. Unggah audio dan tempel naskah.';
-    $('result').textContent='Login berhasil. Silakan lanjut ke langkah 2.';
+    await navigator.clipboard.writeText(value);
+    statusBox.textContent='Berhasil disalin.';
   }catch(e){
-    signedIn=false;
-    $('loginState').textContent='Status: login belum berhasil.';
-    $('result').textContent=showError(e);
-  }finally{loginBtn.disabled=false;}
-});
-
-transBtn.addEventListener('click', async ()=>{
-  const file=$('audio').files[0];
-  if(!signedIn){$('audioState').textContent='Login Puter terlebih dahulu.';return;}
-  if(!file){$('audioState').textContent='Pilih file audio terlebih dahulu.';return;}
-  transBtn.disabled=true;
-  $('audioState').textContent='Sedang mentranskripsikan audio...';
-  $('result').textContent='Memproses audio...';
-  try{
-    const result=await puter.ai.speech2txt(file);
-    const text=result?.text ?? result?.transcript ?? result;
-    $('transcript').value=typeof text==='string'?text:JSON.stringify(text,null,2);
-    $('audioState').textContent='Transkripsi selesai. Periksa hasilnya sebelum membuat animasi.';
-    $('result').textContent='Transkripsi berhasil. Sekarang tempel naskah final dari Activepieces.';
-  }catch(e){
-    $('audioState').textContent='Transkripsi gagal.';
-    $('result').textContent=showError(e);
-  }finally{transBtn.disabled=false;}
-});
-
-genBtn.addEventListener('click', async ()=>{
-  if(!signedIn){$('aiState').textContent='Login Puter terlebih dahulu.';return;}
-  const script=$('script').value.trim();
-  const transcript=$('transcript').value.trim();
-  if(!script){$('aiState').textContent='Tempel naskah final terlebih dahulu.';return;}
-  if(!transcript){$('aiState').textContent='Transkripsikan audio atau tempel transkrip VO terlebih dahulu.';return;}
-  genBtn.disabled=true;
-  downloadBtn.disabled=true;
-  generatedHtml='';
-  $('aiState').textContent='Claude sedang menyusun animasi. Tunggu sampai selesai...';
-  $('result').textContent='Permintaan dikirim ke model. Proses bisa memerlukan waktu.';
-  const userPrompt = `
-TUGAS:
-Baca instruksi tetap ZONA BUMI pada pesan sistem. Buat satu file HTML animasi mandiri yang siap dibuka di browser, rasio 9:16, menggunakan SVG/CSS/JavaScript, tanpa aset eksternal.
-
-NASKAH FINAL DARI ACTIVEPIECES:
-${script}
-
-TRANSKRIP DARI AUDIO VO:
-${transcript}
-
-ATURAN PENTING:
-- Gunakan naskah final sebagai sumber isi utama. Cocokkan dengan transkrip audio.
-- Jika ada perbedaan kata/kalimat yang bermakna, jangan mengubah isi diam-diam. Pertahankan naskah final dan tampilkan catatan singkat di komentar HTML.
-- Sinkronkan pergantian subtitle dan adegan dengan urutan kalimat/transkrip secara masuk akal.
-- Buat animasi visual yang benar-benar bergerak, bukan hanya storyboard atau deskripsi.
-- Sertakan tombol "Mulai" agar animasi dan SFX dimulai setelah interaksi pengguna.
-- Jangan mengklaim menghasilkan MP4. Keluaran yang diminta adalah HTML animasi mandiri.
-- Jawaban harus berupa kode HTML lengkap saja, tanpa markdown fence dan tanpa penjelasan di luar kode.
-`;
-  try{
-    const response=await puter.ai.chat([
-      {role:'system',content:SKILL},
-      {role:'user',content:userPrompt}
-    ],false,{model:$('model').value});
-    const text=responseText(response);
-    const cleaned=stripFence(text);
-    if(!cleaned.toLowerCase().includes('<!doctype html') && !cleaned.toLowerCase().includes('<html')){
-      throw new Error('Model tidak mengembalikan HTML lengkap. Hasil mentah:\n'+text);
-    }
-    generatedHtml=cleaned;
-    $('result').textContent=generatedHtml;
-    downloadBtn.disabled=false;
-    $('aiState').textContent='Selesai. HTML animasi berhasil dibuat. Unduh lalu buka di browser untuk diuji.';
-  }catch(e){
-    $('aiState').textContent='Pembuatan animasi gagal.';
-    $('result').textContent=showError(e);
-  }finally{genBtn.disabled=false;}
-});
-
-downloadBtn.addEventListener('click',()=>{
-  if(!generatedHtml)return;
-  const blob=new Blob([generatedHtml],{type:'text/html;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='zona-bumi-animasi.html';
-  document.body.appendChild(a);a.click();a.remove();
-  URL.revokeObjectURL(url);
+    const temp=document.createElement('textarea');
+    temp.value=value;document.body.appendChild(temp);temp.select();
+    const ok=document.execCommand('copy');temp.remove();
+    statusBox.textContent=ok?'Berhasil disalin.':'Gagal menyalin. Pilih teks lalu salin secara manual.';
+  }
+}
+document.getElementById('copyScript').addEventListener('click',()=>copyText(scriptBox.value));
+document.getElementById('copyPrompt').addEventListener('click',()=>copyText(promptBox.value));
+document.getElementById('copyBundle').addEventListener('click',()=>{
+  const script=scriptBox.value.trim();
+  if(!script){statusBox.textContent='Tempel naskah terlebih dahulu.';return;}
+  copyText(promptBox.value+'\n\nNASKAH FINAL:\n'+script);
 });
 </script>
 </body>
