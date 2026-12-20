@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tes Login Puter dan Audio</title>
+<script src="https://js.puter.com/v2/"></script>
+<style>
+body{font:16px system-ui,sans-serif;background:#101827;color:#f3f4f6;padding:18px;max-width:680px;margin:auto}
+.card{background:#1f2937;border-radius:14px;padding:16px;margin:12px 0}
+button{background:#2563eb;color:white;border:0;border-radius:10px;padding:12px 16px;font-size:16px;margin:6px 4px 6px 0}
+button:disabled{opacity:.5}input{max-width:100%;margin:10px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:12px;border-radius:8px}
+.small{color:#cbd5e1;font-size:14px}
+</style>
+</head>
+<body>
+<h2>Tes autentikasi Puter.js</h2>
+<p class="small">Tes ini memisahkan login dari pemrosesan audio. Gunakan Chrome biasa dan koneksi internet.</p>
+<div class="card">
+  <h3>1. Tes login</h3>
+  <button id="login">Login / minta izin Puter</button>
+  <div id="loginState">Status: belum dites</div>
+</div>
+<div class="card">
+  <h3>2. Tes transkripsi (setelah login berhasil)</h3>
+  <input id="audio" type="file" accept="audio/*">
+  <br><button id="transcribe" disabled>Transkripsikan audio</button>
+  <div id="audioState">Pilih file audio setelah login.</div>
+</div>
+<div class="card">
+  <h3>Hasil detail</h3>
+  <pre id="details">Belum ada hasil.</pre>
+</div>
+<script>
+const loginBtn=document.getElementById('login');
+const transBtn=document.getElementById('transcribe');
+const loginState=document.getElementById('loginState');
+const audioState=document.getElementById('audioState');
+const details=document.getElementById('details');
+let signedIn=false;
+function showError(e){
+  try {
+    if(e && typeof e==='object') return JSON.stringify(e, Object.getOwnPropertyNames(e), 2);
+    return String(e);
+  } catch(_) { return String(e); }
+}
+loginBtn.addEventListener('click', async ()=>{
+  loginBtn.disabled=true;
+  loginState.textContent='Status: sedang meminta autentikasi...';
+  details.textContent='Memanggil puter.auth.signIn() dari tombol.';
+  try {
+    if(!window.puter) throw new Error('SDK Puter belum termuat. Periksa koneksi dan muat ulang halaman.');
+    const user=await puter.auth.signIn();
+    signedIn=true;
+    transBtn.disabled=false;
+    loginState.textContent='Status: login berhasil.';
+    details.textContent='Login berhasil.\n'+showError(user);
+  } catch(e) {
+    signedIn=false;
+    loginState.textContent='Status: login belum berhasil.';
+    details.textContent=showError(e);
+  } finally { loginBtn.disabled=false; }
+});
+transBtn.addEventListener('click', async ()=>{
+  const file=document.getElementById('audio').files[0];
+  if(!signedIn){audioState.textContent='Login Puter dulu.';return;}
+  if(!file){audioState.textContent='Pilih file audio terlebih dahulu.';return;}
+  if(file.size>10*1024*1024){audioState.textContent='File lebih dari 10 MB. Pilih file yang lebih kecil.';return;}
+  transBtn.disabled=true;
+  audioState.textContent='Sedang memproses audio...';
+  details.textContent='Memanggil speech2txt.';
+  try{
+    const result=await puter.ai.speech2txt(file,{provider:'gemini',language:'id',response_format:'text'});
+    audioState.textContent='Transkripsi berhasil.';
+    details.textContent=typeof result==='string'?result:showError(result);
+  }catch(e){
+    audioState.textContent='Transkripsi gagal.';
+    details.textContent=showError(e);
+  }finally{transBtn.disabled=false;}
+});
+</script>
+</body>
+</html>
